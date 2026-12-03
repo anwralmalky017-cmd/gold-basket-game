@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0e2a">
-<meta name="description" content="سلة الذهب: امسك الذهب ووقّع الأحجار، 12 مرحلة وحارسين صخريين، ومهارات وإنجازات.">
+<meta name="description" content="سلة الذهب: امسك الذهب ووقّع الأحجار، 30 مرحلة في 3 عوالم، وحراس، وتحدي يومي، ومتجر، ومهام، وإنجازات.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -50,7 +50,7 @@ h1 { margin: 0; font-size: 1.5rem; color: var(--gold); }
 
 .overlay {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  background: rgba(8, 10, 30, .74); padding: 14px;
+  background: rgba(8, 10, 30, .78); padding: 14px;
 }
 .panel {
   margin: auto; text-align: center; width: 100%; max-width: 300px; max-height: 100%;
@@ -85,16 +85,17 @@ button.primary:active { transform: translateY(3px); box-shadow: 0 3px 0 #b8660c;
 button.danger { background: #5a1d2e; border-color: #8a2d46; color: #ffd5dc; }
 button.small { min-width: 0; min-height: 36px; padding: 4px 10px; font-size: 0.9rem; }
 
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 6px; }
-.lvlbtn { min-width: 0; min-height: 54px; padding: 3px 2px; border-radius: 12px; line-height: 1.15; background: var(--panel); }
-.lvlbtn b { display: block; font-size: 1.12rem; }
-.lvlbtn small { display: block; font-size: 0.6rem; color: var(--gold); letter-spacing: 1px; font-weight: 400; }
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin: 8px 0 6px; }
+.lvlbtn { min-width: 0; min-height: 50px; padding: 2px 1px; border-radius: 11px; line-height: 1.1; background: var(--panel); }
+.lvlbtn b { display: block; font-size: 1.02rem; }
+.lvlbtn small { display: block; font-size: 0.58rem; color: var(--gold); letter-spacing: 0; font-weight: 400; }
 .lvlbtn[aria-pressed="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold) inset; }
 .stage-note { font-size: 0.86rem !important; color: var(--muted) !important; min-height: 2.6em; }
 
 .row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
 .row button { flex: 1 1 0; min-width: 0; font-size: 0.9rem; padding: 6px 4px; min-height: 44px; background: var(--panel); }
-.list { list-style: none; padding: 0; margin: 8px 0; text-align: right; max-height: 360px; overflow-y: auto; }
+.list { list-style: none; padding: 0; margin: 8px 0; text-align: right; max-height: 380px; overflow-y: auto; }
+.list .group { font-weight: 800; color: var(--gold); margin: 10px 2px 4px; font-size: 0.95rem; }
 .item {
   display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line);
   border-radius: 12px; padding: 7px 8px; margin-bottom: 6px;
@@ -102,9 +103,12 @@ button.small { min-width: 0; min-height: 36px; padding: 4px 10px; font-size: 0.9
 .item .info { flex: 1; min-width: 0; text-align: right; }
 .item .info b { display: block; font-size: 0.95rem; }
 .item .tag { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+.item .val { font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; flex: none; }
 .item button { min-width: 0; min-height: 34px; padding: 3px 9px; font-size: 0.85rem; flex: none; }
 .item.done { border-color: #3f8f6b; }
 .sw { width: 30px; height: 30px; border-radius: 50%; flex: none; border: 2px solid rgba(255, 255, 255, .45); }
+.wallet { font-size: 1rem; color: var(--gold); font-weight: 800; margin: 4px 0; }
+.tip { list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; font-size: 0.95rem; line-height: 1.6; }
 .setrow { display: flex; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px; margin: 6px 0; }
 .setrow span { font-size: 0.98rem; }
 .setrow button { min-height: 38px; min-width: 96px; font-size: 0.92rem; }
@@ -147,39 +151,76 @@ button.small { min-width: 0; min-height: 36px; padding: 4px 10px; font-size: 0.9
     <div class="overlay" id="overlay">
       <section class="panel" id="pMenu">
         <h2>سلة الذهب</h2>
-        <p class="muted">امسك الذهب، وخلي الأحجار تفوت، واهزم الحراس.</p>
+        <p class="muted" id="worldName"></p>
         <div class="grid" id="stageGrid"></div>
         <p class="stage-note" id="stageNote"></p>
         <button class="primary" id="startBtn" type="button">ابدأ</button>
         <div class="row">
-          <button id="openSkins" type="button">الشكل</button>
-          <button id="openAch" type="button">الإنجازات</button>
-          <button id="openSet" type="button">الإعدادات</button>
+          <button type="button" id="dailyBtn">تحدي اليوم</button>
+          <button type="button" id="endlessBtn">بلا نهاية</button>
+        </div>
+        <div class="row">
+          <button type="button" data-open="pShop">المتجر</button>
+          <button type="button" data-open="pMiss">المهام</button>
+          <button type="button" data-open="pAch">الإنجازات</button>
+        </div>
+        <div class="row">
+          <button type="button" data-open="pRec">الأرقام</button>
+          <button type="button" data-open="pTut">الدليل</button>
+          <button type="button" data-open="pSet">الإعدادات</button>
         </div>
         <p class="hint">اسحب بالإصبع يمين وشمال. الأسهم على الكمبيوتر، والمسافة للوقف.</p>
       </section>
 
-      <section class="panel" id="pSkins" hidden>
-        <h2>شكل السلة</h2>
-        <p class="muted">كل شكل يفتح لما توصل الهدف المكتوب بجنبه.</p>
-        <ul class="list" id="skinList"></ul>
-        <button type="button" data-go="menu">رجوع</button>
+      <section class="panel" id="pShop" hidden>
+        <h2>المتجر</h2>
+        <p class="wallet" id="walletLine"></p>
+        <p class="muted">الذهب اللي تجمعه يصير رصيد، وتصرفه هنا على أشكال وآثار وخلفيات.</p>
+        <ul class="list" id="shopList"></ul>
+        <div class="row"><button type="button" data-open="pMenu">رجوع</button></div>
+      </section>
+
+      <section class="panel" id="pMiss" hidden>
+        <h2>المهام اليومية</h2>
+        <p class="muted" id="missNote"></p>
+        <ul class="list" id="missList"></ul>
+        <div class="row"><button type="button" data-open="pMenu">رجوع</button></div>
       </section>
 
       <section class="panel" id="pAch" hidden>
         <h2>الإنجازات</h2>
         <p class="muted" id="achCount"></p>
         <ul class="list" id="achList"></ul>
-        <button type="button" data-go="menu">رجوع</button>
+        <div class="row"><button type="button" data-open="pMenu">رجوع</button></div>
+      </section>
+
+      <section class="panel" id="pRec" hidden>
+        <h2>الأرقام</h2>
+        <ul class="list" id="recList"></ul>
+        <div class="row"><button type="button" data-open="pMenu">رجوع</button></div>
+      </section>
+
+      <section class="panel" id="pTut" hidden>
+        <h2>كيف تلعب</h2>
+        <ul class="list">
+          <li class="tip">اسحب السلة يمين وشمال، وخلّي الذهب يدخل بيها.</li>
+          <li class="tip">الأحجار والأشواك تكسر روح، وعندك 3 أرواح بالبداية.</li>
+          <li class="tip">الذهب المتتالي يبني سلسلة، والسلسلة ترفع النقاط.</li>
+          <li class="tip">القوى الملونة: مغناطيس، درع، تباطؤ، ضعف النقاط، سلة أعرض، ومسح للأحجار كلها.</li>
+          <li class="tip">كل 6 مراحل فيها حارس، اضربه بالجواهر.</li>
+        </ul>
+        <button class="primary" id="tutGo" type="button">ابدأ المرحلة الأولى</button>
+        <div class="row"><button type="button" id="tutBack" data-open="pMenu">رجوع</button></div>
       </section>
 
       <section class="panel" id="pSet" hidden>
         <h2>الإعدادات</h2>
         <div class="setrow"><span>الصوت</span><button type="button" id="setSound" aria-pressed="true">شغال</button></div>
+        <div class="setrow"><span>الموسيقى</span><button type="button" id="setMusic" aria-pressed="true">شغالة</button></div>
         <div class="setrow"><span>الاهتزاز</span><button type="button" id="setVib" aria-pressed="true">شغال</button></div>
         <p class="muted">الاهتزاز يشتغل على الجوال بس.</p>
         <button class="danger" type="button" id="resetBtn">امسح كل التقدم</button>
-        <div class="row"><button type="button" data-go="menu">رجوع</button></div>
+        <div class="row"><button type="button" data-open="pMenu">رجوع</button></div>
       </section>
 
       <section class="panel" id="pPause" hidden>
@@ -231,1087 +272,6 @@ button.small { min-width: 0; min-height: 36px; padding: 4px 10px; font-size: 0.9
   </div>
   <p class="hint">تشتغل بدون نت بعد أول فتحة، وتنزل على الشاشة الرئيسية.</p>
 </div>
-
-<script>
-(() => {
-'use strict';
-
-/* ---------- constants ---------- */
-const W = 360, H = 640, BASKET_Y = H - 70, STAGE_COUNT = 12;
-const FONT = 'Tahoma, "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Arial, sans-serif';
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-const $ = (id) => document.getElementById(id);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const rnd = (a, b) => a + Math.random() * (b - a);
-
-/* ---------- saved data (localStorage, falls back to memory) ---------- */
-const KEY = 'goldBasket.v2';
-function defaults() {
-  return { best: 0, coinsTotal: 0, gemsTotal: 0, cleared: 0, stars: Array(STAGE_COUNT).fill(0), ach: {}, skin: 'wood', sound: true, vib: true, sel: 0 };
-}
-function loadData() {
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
-  if (!d || typeof d !== 'object') {
-    d = defaults();
-    try { const old = parseInt(localStorage.getItem('goldBasket.best'), 10); if (isFinite(old)) d.best = old; } catch (e) { /* storage blocked */ }
-  }
-  const base = defaults();
-  for (const k in base) if (d[k] === undefined) d[k] = base[k];
-  return d;
-}
-let data = loadData();
-function saveData() {
-  try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage blocked: keep in memory only */ }
-}
-
-/* ---------- sound and vibration (made in code, no files) ---------- */
-let AC = null;
-function ensureAudio() {
-  if (!AC) {
-    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }
-  }
-  if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
-}
-function tone(f, d, type, vol, at, toF) {
-  if (!AC || !data.sound) return;
-  const t = AC.currentTime + (at || 0);
-  const o = AC.createOscillator(), g = AC.createGain();
-  o.type = type || 'sine';
-  o.frequency.setValueAtTime(f, t);
-  if (toF) o.frequency.exponentialRampToValueAtTime(toF, t + d);
-  g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
-  o.connect(g); g.connect(AC.destination);
-  o.start(t); o.stop(t + d + 0.03);
-}
-function noise(d, vol) {
-  if (!AC || !data.sound) return;
-  const len = Math.floor(AC.sampleRate * d);
-  const buf = AC.createBuffer(1, len, AC.sampleRate);
-  const ch = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
-  const src = AC.createBufferSource(), g = AC.createGain();
-  src.buffer = buf; g.gain.value = vol;
-  src.connect(g); g.connect(AC.destination); src.start();
-}
-function sfx(n) {
-  switch (n) {
-    case 'coin': tone(880, 0.09, 'square', 0.05); tone(1320, 0.12, 'sine', 0.07, 0.05); break;
-    case 'crown': [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.16, 'triangle', 0.09, i * 0.05)); break;
-    case 'gem': [660, 880, 1100, 1320].forEach((f, i) => tone(f, 0.14, 'triangle', 0.09, i * 0.05)); break;
-    case 'heart': [523, 659, 784].forEach((f, i) => tone(f, 0.16, 'sine', 0.09, i * 0.07)); break;
-    case 'hit': tone(190, 0.32, 'sawtooth', 0.12, 0, 55); break;
-    case 'shield': tone(400, 0.25, 'triangle', 0.1, 0, 1200); break;
-    case 'power': tone(400, 0.3, 'square', 0.05, 0, 1000); tone(1000, 0.2, 'sine', 0.06, 0.2); break;
-    case 'bomb': noise(0.5, 0.35); tone(160, 0.45, 'sawtooth', 0.12, 0, 40); break;
-    case 'hitboss': tone(300, 0.12, 'square', 0.1, 0, 150); break;
-    case 'boss': tone(120, 0.5, 'triangle', 0.18, 0, 40); break;
-    case 'clear': [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.2, 'square', 0.05, i * 0.09)); break;
-    case 'ach': tone(988, 0.15, 'sine', 0.09); tone(1318, 0.25, 'sine', 0.09, 0.12); break;
-    case 'over': [392, 330, 262, 196].forEach((f, i) => tone(f, 0.32, 'triangle', 0.1, i * 0.2)); break;
-    case 'tap': tone(660, 0.05, 'triangle', 0.05); break;
-  }
-}
-function vib(p) {
-  if (data.vib && navigator.vibrate) { try { navigator.vibrate(p); } catch (e) { /* not allowed */ } }
-}
-
-/* ---------- content: stages, skins, achievements, power-ups ---------- */
-const STAGES = [
-  { name: 'البداية', goal: { t: 'score', v: 120 }, speed: 1.00, gap: 1.00, rock: 0.14, gem: 0.06, crown: 0.00, power: 0.05 },
-  { name: 'الذهب يزيد', goal: { t: 'score', v: 260 }, speed: 1.08, gap: 0.92, rock: 0.18, gem: 0.07, crown: 0.00, power: 0.05 },
-  { name: 'الجواهر', goal: { t: 'coins', v: 25 }, speed: 1.12, gap: 0.88, rock: 0.20, gem: 0.12, crown: 0.01, power: 0.05 },
-  { name: 'أحجار طايرة', goal: { t: 'score', v: 480 }, speed: 1.25, gap: 0.80, rock: 0.26, gem: 0.08, crown: 0.01, power: 0.05 },
-  { name: 'سلسلة الذهب', goal: { t: 'combo', v: 8 }, speed: 1.30, gap: 0.76, rock: 0.22, gem: 0.10, crown: 0.02, power: 0.06 },
-  { name: 'حارس الصخر', boss: { hp: 12, drop: 1.8, volley: 4.5 }, speed: 1.20, gap: 0.80, rock: 0.20, gem: 0.22, crown: 0.00, power: 0.05 },
-  { name: 'المطر الذهبي', goal: { t: 'score', v: 900 }, speed: 1.35, gap: 0.72, rock: 0.22, gem: 0.09, crown: 0.02, power: 0.06 },
-  { name: 'الليل الطويل', goal: { t: 'score', v: 1150 }, speed: 1.42, gap: 0.70, rock: 0.26, gem: 0.09, crown: 0.02, power: 0.06 },
-  { name: 'العجلة', goal: { t: 'coins', v: 70 }, speed: 1.50, gap: 0.66, rock: 0.26, gem: 0.10, crown: 0.02, power: 0.06 },
-  { name: 'الرياح', goal: { t: 'score', v: 1500 }, speed: 1.55, gap: 0.62, rock: 0.28, gem: 0.10, crown: 0.03, power: 0.06, wind: true },
-  { name: 'الكنز', goal: { t: 'score', v: 2000 }, speed: 1.60, gap: 0.58, rock: 0.28, gem: 0.11, crown: 0.04, power: 0.06, wind: true },
-  { name: 'الملك الصخري', boss: { hp: 20, drop: 1.2, volley: 3.4 }, speed: 1.55, gap: 0.62, rock: 0.22, gem: 0.22, crown: 0.00, power: 0.05, wind: true },
-];
-const THEMES = [
-  ['#1b1f5c', '#0e1238', '#090b22'],
-  ['#3b1f73', '#1b1042', '#0a0720'],
-  ['#4a1734', '#1e0c20', '#0a0510'],
-];
-const SKINS = [
-  { id: 'wood', name: 'خشبية', c1: '#d99a4a', c2: '#8a5a22', rim: '#ffc83d', text: 'الشكل الأساسي', need: null },
-  { id: 'gold', name: 'ذهبية', c1: '#fff1a0', c2: '#c98a14', rim: '#fff7c2', text: 'اجمع 200 ذهبة', need: { k: 'coinsTotal', v: 200 } },
-  { id: 'sapphire', name: 'ياقوتية', c1: '#6fd6ff', c2: '#1d4fa8', rim: '#c9f3ff', text: 'اوصل 1000 نقطة بجولة', need: { k: 'best', v: 1000 } },
-  { id: 'rose', name: 'وردية', c1: '#ff9ac1', c2: '#a3245e', rim: '#ffd1e3', text: 'اجمع 600 ذهبة', need: { k: 'coinsTotal', v: 600 } },
-  { id: 'royal', name: 'ملكية', c1: '#c9a2ff', c2: '#4a1d8c', rim: '#ffd76a', text: 'انهِ 6 مراحل', need: { k: 'cleared', v: 6 } },
-  { id: 'fire', name: 'نارية', c1: '#ffb347', c2: '#c0392b', rim: '#ffe66d', text: 'اوصل 3000 نقطة بجولة', need: { k: 'best', v: 3000 } },
-];
-const POWER = {
-  magnet: { color: '#ff5577', label: 'مغناطيس', dur: 7 },
-  shield: { color: '#5ee8ff', label: 'درع', dur: 10 },
-  slow: { color: '#b08cff', label: 'تباطؤ', dur: 6 },
-  double: { color: '#ffd34d', label: 'نقاط ×2', dur: 9 },
-};
-const RADIUS = { rock: 18, gem: 13, crown: 15, power: 15, bomb: 15, coin: 14, heart: 13 };
-const MAGNETIC = { coin: true, gem: true, crown: true };
-const ACHS = [
-  { id: 'first', name: 'أول ذهبة', desc: 'امسك أول ذهبة', ok: () => data.coinsTotal >= 1 },
-  { id: 'stage1', name: 'أول نجمة', desc: 'انهِ المرحلة الأولى', ok: () => data.cleared >= 1 },
-  { id: 'combo10', name: 'سلسلة من 10', desc: 'امسك 10 ذهبات بدون ما تفوت', ok: () => !!run && run.maxCombo >= 10 },
-  { id: 'score1000', name: 'ألف نقطة', desc: 'اوصل 1000 نقطة بجولة وحدة', ok: () => !!run && run.score >= 1000 },
-  { id: 'survive', name: 'صامد', desc: 'العب 60 ثانية بجولة وحدة', ok: () => !!run && run.time >= 60 },
-  { id: 'shield', name: 'درع الحماية', desc: 'صد حجر بالدرع', ok: () => !!run && run.shieldBlocks >= 1 },
-  { id: 'bomb', name: 'انفجار', desc: 'استخدم القنبلة وكسّر الأحجار', ok: () => !!run && run.bombs >= 1 },
-  { id: 'gem50', name: 'صياد الجواهر', desc: 'امسك 50 جوهرة بالمجموع', ok: () => data.gemsTotal >= 50 },
-  { id: 'coin500', name: 'جامع الذهب', desc: 'امسك 500 ذهبة بالمجموع', ok: () => data.coinsTotal >= 500 },
-  { id: 'boss1', name: 'هزمت الحارس', desc: 'انهِ 6 مراحل وهزم حارس الصخر', ok: () => data.cleared >= 6 },
-  { id: 'all', name: 'ملك المراحل', desc: 'انهِ كل المراحل الـ 12', ok: () => data.cleared >= STAGE_COUNT },
-];
-
-function skinById(id) { return SKINS.find((s) => s.id === id) || SKINS[0]; }
-function skinProgress(s) {
-  if (!s.need) return '';
-  const cur = data[s.need.k] || 0;
-  return ' (' + Math.min(cur, s.need.v) + '/' + s.need.v + ')';
-}
-function skinOk(s) { return !s.need || (data[s.need.k] || 0) >= s.need.v; }
-function starText(n) { return '★'.repeat(n) + '☆'.repeat(3 - n); }
-function goalText(st) {
-  if (st.boss) return 'اضرب الحارس بالجواهر، كل جوهرة ضربة';
-  const g = st.goal;
-  if (g.t === 'score') return 'اجمع ' + g.v + ' نقطة';
-  if (g.t === 'coins') return 'امسك ' + g.v + ' ذهبة';
-  return 'سلسلة من ' + g.v + ' بدون ما تفوت';
-}
-
-/* ---------- run state ---------- */
-let run = null;            // the current stage run, or null in the menu
-let mode = 'menu';         // menu | play | pause | clear | over
-let items = [], parts = [], floats = [];
-const basket = { x: W / 2, tx: W / 2, w: 92, h: 34, y: BASKET_Y, squash: 0 };
-const keys = { left: false, right: false };
-const stars = Array.from({ length: 60 }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.8, r: 0.5 + Math.random() * 1.5, p: Math.random() * 6.28, s: 0.6 + Math.random() * 1.8 }));
-const clouds = [{ x: 40, y: 150, w: 120, sp: 6 }, { x: 250, y: 230, w: 150, sp: 4 }, { x: 120, y: 360, w: 110, sp: 8 }];
-let lastNow = 0;
-
-function newRun(idx, score, lives) {
-  return {
-    stage: idx, score, checkpoint: score, stageScore: 0, stageCoins: 0, lives,
-    combo: 0, maxCombo: 0, time: 0, shieldBlocks: 0, bombs: 0, coins: 0, gems: 0,
-    fx: { magnet: 0, shield: 0, slow: 0, double: 0 }, intro: 2.4, spawnT: 0.8,
-    wind: 0, windT: 0, boss: null, newBest: false, achT: 0, shake: 0, flash: 0,
-    endT: 0, endShown: false, stars: 0
-  };
-}
-function multiplier() { return run ? Math.min(4, 1 + Math.floor(run.combo / 5)) : 1; }
-function dblFactor() { return run && run.fx.double > 0 ? 2 : 1; }
-
-/* ---------- HUD and panels ---------- */
-function setText(node, v) {
-  const s = String(v);
-  if (node.textContent !== s) {
-    node.textContent = s;
-    node.classList.remove('pop'); void node.offsetWidth; node.classList.add('pop');
-  }
-}
-function setHud() {
-  setText($('score'), run ? run.score : 0);
-  setText($('best'), data.best);
-  setText($('lvl'), run ? run.stage + 1 : (data.sel | 0) + 1);
-}
-const PANELS = { menu: 'pMenu', skins: 'pSkins', ach: 'pAch', set: 'pSet', pause: 'pPause', over: 'pOver', clear: 'pClear', all: 'pAll' };
-const overlay = $('overlay');
-function showPanel(name) {
-  for (const k in PANELS) $(PANELS[k]).hidden = (k !== name);
-  overlay.hidden = !name;
-}
-function updateSoundBtn() { $('soundBtn').textContent = data.sound ? 'الصوت: شغال' : 'الصوت: مطفي'; }
-
-/* ---------- toasts for achievements ---------- */
-const toastQ = [];
-let toastBusy = false, toastTimer = 0;
-function toast(msg) { toastQ.push(msg); if (!toastBusy) nextToast(); }
-function nextToast() {
-  const m = toastQ.shift();
-  if (!m) { toastBusy = false; return; }
-  toastBusy = true;
-  const t = $('toast');
-  t.textContent = m; t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.classList.remove('show'); setTimeout(nextToast, 380); }, 2200);
-}
-function checkAch() {
-  let changed = false;
-  for (const a of ACHS) {
-    if (!data.ach[a.id] && a.ok()) {
-      data.ach[a.id] = true; changed = true;
-      sfx('ach'); toast('إنجاز جديد: ' + a.name);
-    }
-  }
-  if (changed) saveData();
-}
-
-/* ---------- menus ---------- */
-function renderMenu() {
-  data.sel = clamp(data.sel | 0, 0, Math.min(data.cleared, STAGE_COUNT - 1));
-  const grid = $('stageGrid');
-  grid.textContent = '';
-  STAGES.forEach((st, i) => {
-    const open = i <= data.cleared;
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'lvlbtn';
-    b.disabled = !open;
-    b.setAttribute('aria-pressed', String(i === data.sel));
-    b.setAttribute('aria-label', 'المرحلة ' + (i + 1) + ' ' + st.name + (open ? '' : ' مقفلة'));
-    const n = document.createElement('b'); n.textContent = String(i + 1);
-    const s = document.createElement('small');
-    s.textContent = !open ? 'مقفلة' : st.boss ? 'حارس' : starText(data.stars[i] || 0);
-    b.append(n, s);
-    b.addEventListener('click', () => { data.sel = i; saveData(); renderMenu(); });
-    grid.appendChild(b);
-  });
-  const cur = STAGES[data.sel];
-  $('stageNote').textContent = 'المرحلة ' + (data.sel + 1) + ': ' + cur.name + '. الهدف: ' + goalText(cur) + '.';
-  $('startBtn').textContent = 'ابدأ المرحلة ' + (data.sel + 1);
-}
-function renderSkins() {
-  const list = $('skinList');
-  list.textContent = '';
-  for (const s of SKINS) {
-    const ok = skinOk(s);
-    const li = document.createElement('li');
-    li.className = 'item' + (ok ? ' done' : '');
-    const sw = document.createElement('span'); sw.className = 'sw';
-    sw.style.background = 'linear-gradient(' + s.c1 + ',' + s.c2 + ')';
-    const info = document.createElement('div'); info.className = 'info';
-    const t = document.createElement('b'); t.textContent = s.name;
-    const tag = document.createElement('div'); tag.className = 'tag';
-    tag.textContent = ok ? (s.id === data.skin ? 'مستخدمة الآن' : 'مفتوحة') : 'مقفلة: ' + s.text + skinProgress(s);
-    info.append(t, tag);
-    const btn = document.createElement('button'); btn.type = 'button';
-    btn.className = 'small';
-    btn.textContent = s.id === data.skin ? 'مستخدمة' : ok ? 'استخدم' : 'مقفلة';
-    btn.disabled = !ok || s.id === data.skin;
-    btn.addEventListener('click', () => { data.skin = s.id; saveData(); renderSkins(); sfx('tap'); });
-    li.append(sw, info, btn);
-    list.appendChild(li);
-  }
-}
-function renderAch() {
-  const list = $('achList');
-  list.textContent = '';
-  let n = 0;
-  for (const a of ACHS) {
-    const done = !!data.ach[a.id];
-    if (done) n++;
-    const li = document.createElement('li');
-    li.className = 'item' + (done ? ' done' : '');
-    const info = document.createElement('div'); info.className = 'info';
-    const t = document.createElement('b'); t.textContent = a.name;
-    const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = a.desc;
-    info.append(t, tag);
-    const st = document.createElement('span'); st.className = 'tag'; st.textContent = done ? 'تم' : 'مقفل';
-    li.append(info, st);
-    list.appendChild(li);
-  }
-  $('achCount').textContent = 'انفتح ' + n + ' من ' + ACHS.length;
-}
-function renderSettings() {
-  const s = $('setSound'), v = $('setVib');
-  s.textContent = data.sound ? 'شغال' : 'مطفي'; s.setAttribute('aria-pressed', String(data.sound));
-  v.textContent = data.vib ? 'شغال' : 'مطفي'; v.setAttribute('aria-pressed', String(data.vib));
-}
-
-/* ---------- actions ---------- */
-function beginStage(idx, score, lives) {
-  ensureAudio();
-  const st = STAGES[idx];
-  run = newRun(idx, score, lives == null ? 3 : lives);
-  if (st.boss) run.boss = { hp: st.boss.hp, maxHp: st.boss.hp, x: W / 2, t: 0, hit: 0, dropT: st.boss.drop, volT: st.boss.volley * 0.8 };
-  items = []; parts = []; floats = [];
-  basket.x = basket.tx = W / 2; basket.squash = 0;
-  data.sel = idx;
-  mode = 'play';
-  showPanel(null);
-  $('pauseBtn').textContent = 'وقف';
-  setHud(); saveData();
-}
-function retry() { if (run) beginStage(run.stage, run.checkpoint, 3); }
-function nextStage() { if (run && run.stage < STAGE_COUNT - 1) beginStage(run.stage + 1, run.score, run.lives); }
-function showMenu() {
-  run = null; mode = 'menu';
-  items = []; parts = []; floats = [];
-  $('pauseBtn').textContent = 'وقف';
-  renderMenu(); showPanel('menu'); setHud(); saveData();
-}
-function pause() {
-  if (mode !== 'play') return;
-  mode = 'pause'; showPanel('pause'); $('pauseBtn').textContent = 'كمّل'; saveData();
-}
-function resume() {
-  if (mode !== 'pause') return;
-  ensureAudio();
-  mode = 'play'; showPanel(null); $('pauseBtn').textContent = 'وقف';
-}
-function gameOver() {
-  mode = 'over';
-  run.endT = 1.1; run.endShown = false;
-  sfx('over'); vib([200, 80, 200]);
-  checkAch(); saveData();
-}
-function clearStage() {
-  const idx = run.stage, st = STAGES[idx];
-  const earned = run.lives >= 3 ? 3 : run.lives === 2 ? 2 : 1;
-  run.stars = earned;
-  data.stars[idx] = Math.max(data.stars[idx] || 0, earned);
-  data.cleared = Math.max(data.cleared, idx + 1);
-  run.lives = Math.min(5, run.lives + 1);
-  mode = 'clear';
-  run.endT = 1.0; run.endShown = false;
-  sfx(st.boss ? 'boss' : 'clear'); vib([40, 60, 40]);
-  for (let i = 0; i < (st.boss ? 90 : 50); i++) {
-    parts.push({ x: rnd(10, W - 10), y: rnd(-60, 0), vx: rnd(-40, 40), vy: rnd(60, 180), life: 2.2 + Math.random(), max: 2.6, color: ['#ffc83d', '#5ee8ff', '#ff5c7a', '#ffffff'][i % 4], r: 2 + Math.random() * 3 });
-  }
-  checkAch(); saveData();
-}
-function showEnd() {
-  if (mode === 'clear') showClear();
-  else if (mode === 'over') showOver();
-}
-function showOver() {
-  $('finalScore').textContent = run.score;
-  $('bestAgain').textContent = data.best;
-  $('newBest').textContent = run.newBest && run.score > 0 ? 'نتيجة جديدة!' : '';
-  $('overStage').textContent = 'وصلت المرحلة ' + (run.stage + 1) + ' من ' + STAGE_COUNT + ': ' + STAGES[run.stage].name;
-  setHud(); showPanel('over');
-}
-function showClear() {
-  const idx = run.stage, st = STAGES[idx];
-  const box = $('clearStars');
-  box.textContent = '';
-  for (let i = 0; i < 3; i++) {
-    const s = document.createElement('span');
-    s.textContent = '★';
-    if (i < run.stars) { s.className = 'on'; s.style.animationDelay = (0.2 + i * 0.18) + 's'; }
-    box.appendChild(s);
-  }
-  $('clearTitle').textContent = st.boss ? 'هزمت الحارس!' : 'المرحلة خلصت!';
-  $('clearText').textContent = 'المرحلة ' + (idx + 1) + ': ' + st.name;
-  $('clearNote').textContent = 'الأرواح الحالية: ' + run.lives + ' من 5' + (run.stars === 3 ? '. ممتاز!' : '');
-  if (idx === STAGE_COUNT - 1) {
-    $('allScore').textContent = run.score;
-    showPanel('all');
-  } else {
-    showPanel('clear');
-  }
-  setHud();
-}
-
-/* ---------- world ---------- */
-function makeItem(type, x, y, speedMul) {
-  const st = STAGES[run.stage];
-  const it = {
-    type, x, y, r: RADIUS[type],
-    vy: (100 + (run.stage + 1) * 6) * st.speed * rnd(0.9, 1.15) * (speedMul || 1),
-    rot: rnd(0, 6.28), spin: rnd(-2, 2), sp: 0, kind: null, dead: false
-  };
-  if (type === 'power') it.kind = ['magnet', 'shield', 'slow', 'double'][Math.floor(Math.random() * 4)];
-  items.push(it);
-  return it;
-}
-function spawn(st) {
-  const table = [['rock', st.rock], ['gem', st.gem], ['crown', st.crown], ['power', st.power], ['bomb', 0.025], ['heart', run.lives < 3 ? 0.05 : 0.012]];
-  let t = Math.random(), type = 'coin';
-  for (const [k, p] of table) {
-    if (t < p) { type = k; break; }
-    t -= p;
-  }
-  makeItem(type, rnd(26, W - 26), -30, 1);
-}
-function dropAt(x) { makeItem('rock', clamp(x, 22, W - 22), -30, 0.9); }
-function updateBoss(dt) {
-  const b = run.boss, cfg = STAGES[run.stage].boss;
-  b.t += dt;
-  b.x = W / 2 + Math.sin(b.t * 0.7) * 90;
-  b.hit = Math.max(0, b.hit - dt);
-  b.dropT -= dt;
-  if (b.dropT <= 0) { dropAt(b.x + rnd(-24, 24)); b.dropT = cfg.drop * rnd(0.9, 1.1); }
-  b.volT -= dt;
-  if (b.volT <= 0) { dropAt(b.x - 80); dropAt(b.x + 80); b.volT = cfg.volley * rnd(0.9, 1.1); }
-}
-function bossHit(n) {
-  const b = run.boss;
-  if (!b || b.hp <= 0) return;
-  b.hp = Math.max(0, b.hp - n);
-  b.hit = 0.25;
-  floater(b.x + rnd(-20, 20), 112, n > 1 ? 'ضربة كبيرة!' : 'ضربة!', '#ffe27a');
-  burst(b.x, 118, '#ffd34d', 16);
-  sfx('hitboss'); vib(30);
-  if (b.hp <= 0) {
-    burst(b.x, 118, '#ffffff', 30);
-    clearStage();
-  }
-}
-
-function burst(x, y, color, n) {
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * 6.28, sp = 60 + Math.random() * 180;
-    parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, life: 0.5 + Math.random() * 0.4, max: 0.9, color, r: 2 + Math.random() * 3 });
-  }
-}
-function floater(x, y, text, color) { floats.push({ x, y, text, color, life: 1, max: 1 }); }
-
-function addScore(pts, x, y) {
-  run.score += pts;
-  run.stageScore += pts;
-  if (run.score > data.best) { data.best = run.score; run.newBest = true; }
-  floater(x, y, '+' + pts, '#ffe27a');
-}
-function checkGoal() {
-  const st = STAGES[run.stage];
-  if (st.boss) return;
-  const g = st.goal;
-  const v = g.t === 'score' ? run.stageScore : g.t === 'coins' ? run.stageCoins : run.combo;
-  if (v >= g.v) clearStage();
-}
-function bomb() {
-  run.bombs++;
-  let n = 0;
-  for (const it of items) {
-    if (it.type === 'rock' && !it.dead) { it.dead = true; n++; burst(it.x, it.y, '#ffb347', 14); }
-  }
-  if (n) addScore(5 * n, W / 2, 300);
-  run.shake = 0.6; run.flash = 0.25;
-  sfx('bomb'); vib(60);
-  floater(W / 2, 250, n ? 'انفجار! كسّرت ' + n : 'انفجار!', '#ffb347');
-  burst(basket.x, BASKET_Y, '#ffb347', 24);
-}
-function hitRock(it) {
-  if (run.fx.shield > 0) {
-    run.fx.shield = 0; run.shieldBlocks++;
-    floater(basket.x, basket.y - 22, 'درع!', '#5ee8ff');
-    sfx('shield'); vib(20);
-    burst(it.x, basket.y - 10, '#5ee8ff', 16);
-    checkAch();
-    return;
-  }
-  run.lives--;
-  run.combo = 0;
-  run.shake = 0.45; run.flash = 0.35;
-  floater(it.x, basket.y - 14, '-روح', '#ff8a8a');
-  sfx('hit'); vib(120);
-  burst(it.x, basket.y, '#8c95ab', 12);
-  if (run.lives <= 0) { run.lives = 0; gameOver(); }
-}
-function catchItem(it) {
-  const x = it.x, y = basket.y - 14, dbl = dblFactor();
-  switch (it.type) {
-    case 'coin':
-      run.combo++; run.coins++; run.stageCoins++; data.coinsTotal++;
-      addScore(10 * multiplier() * dbl, x, y);
-      sfx('coin'); burst(x, basket.y, '#ffc83d', 10);
-      break;
-    case 'crown':
-      run.combo++; run.stageCoins++; data.coinsTotal++;
-      addScore(100 * multiplier() * dbl, x, y);
-      sfx('crown'); burst(x, basket.y, '#9ef0ff', 18);
-      if (run.boss) bossHit(3);
-      break;
-    case 'gem':
-      run.combo++; run.gems++; data.gemsTotal++;
-      addScore(30 * multiplier() * dbl, x, y);
-      sfx('gem'); burst(x, basket.y, '#5ee8ff', 16);
-      if (run.boss) bossHit(1);
-      break;
-    case 'heart':
-      run.lives = Math.min(5, run.lives + 1);
-      floater(x, y, '+روح', '#ff5c7a');
-      sfx('heart'); burst(x, basket.y, '#ff5c7a', 14);
-      break;
-    case 'power':
-      run.fx[it.kind] = POWER[it.kind].dur;
-      floater(x, y, POWER[it.kind].label, POWER[it.kind].color);
-      sfx('power'); burst(x, basket.y, POWER[it.kind].color, 16);
-      break;
-    case 'bomb':
-      bomb();
-      break;
-    case 'rock':
-      hitRock(it);
-      break;
-  }
-  if (run.combo > run.maxCombo) run.maxCombo = run.combo;
-  basket.squash = 1;
-  if (mode === 'play') checkGoal();
-}
-function updateItems(dt) {
-  const slow = run.fx.slow > 0 ? 0.45 : 1;
-  const caught = [];
-  for (const it of items) {
-    if (it.dead) continue;
-    it.sp = Math.min(1, it.sp + dt * 5);
-    it.y += it.vy * slow * dt;
-    it.rot += it.spin * dt;
-    if (run.fx.magnet > 0 && MAGNETIC[it.type] && it.y > 0 && Math.abs(it.x - basket.x) < 140) {
-      it.x += (basket.x - it.x) * Math.min(1, dt * 6);
-    }
-    const onRim = it.y + it.r >= basket.y && it.y - it.r < basket.y + basket.h;
-    if (onRim && Math.abs(it.x - basket.x) < basket.w / 2 + it.r * 0.3) {
-      it.dead = true; caught.push(it); continue;
-    }
-    if (it.y - it.r > H + 10) {
-      it.dead = true;
-      if ((it.type === 'coin' || it.type === 'gem' || it.type === 'crown') && run.combo > 0) {
-        run.combo = 0;
-        floater(it.x, H - 40, 'السلسلة انكسرت', '#a3abe0');
-      }
-    }
-  }
-  for (const it of caught) {
-    catchItem(it);
-    if (mode !== 'play') break;
-  }
-  items = items.filter((it) => !it.dead);
-}
-function fxUpdate(dt) {
-  for (let i = parts.length - 1; i >= 0; i--) {
-    const p = parts[i];
-    p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 520 * dt;
-    if (p.life <= 0) parts.splice(i, 1);
-  }
-  for (let i = floats.length - 1; i >= 0; i--) {
-    const f = floats[i];
-    f.life -= dt; f.y -= 46 * dt;
-    if (f.life <= 0) floats.splice(i, 1);
-  }
-  if (run) { run.shake = Math.max(0, run.shake - dt); run.flash = Math.max(0, run.flash - dt); }
-  basket.squash = Math.max(0, basket.squash - dt * 4);
-}
-function update(dt) {
-  const st = STAGES[run.stage];
-  run.time += dt;
-  run.achT -= dt;
-  if (run.achT <= 0) { run.achT = 0.5; checkAch(); }
-  for (const k in run.fx) run.fx[k] = Math.max(0, run.fx[k] - dt);
-
-  if (keys.left) basket.tx -= 420 * dt;
-  if (keys.right) basket.tx += 420 * dt;
-  if (st.wind) {
-    run.windT += dt;
-    run.wind = Math.sin(run.windT * 0.8) * 80;
-    basket.tx += run.wind * dt;
-  } else {
-    run.wind = 0;
-  }
-  basket.tx = clamp(basket.tx, basket.w / 2 + 4, W - basket.w / 2 - 4);
-  basket.x += (basket.tx - basket.x) * Math.min(1, dt * 16);
-
-  if (run.intro > 0) {
-    run.intro -= dt;
-  } else {
-    run.spawnT -= dt;
-    if (run.spawnT <= 0) { spawn(st); run.spawnT = st.gap * rnd(0.8, 1.2); }
-    if (st.boss && run.boss.hp > 0) updateBoss(dt);
-  }
-  updateItems(dt);
-  fxUpdate(dt);
-}
-
-/* ---------- drawing ---------- */
-function roundRectPath(x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-function heartPath(x, y, s) {
-  ctx.beginPath();
-  ctx.moveTo(x, y + s * 0.35);
-  ctx.bezierCurveTo(x - s, y - s * 0.35, x - s * 0.5, y - s * 1.0, x, y - s * 0.45);
-  ctx.bezierCurveTo(x + s * 0.5, y - s * 1.0, x + s, y - s * 0.35, x, y + s * 0.35);
-  ctx.closePath();
-}
-
-function drawBackground(now) {
-  const th = THEMES[run ? (run.stage <= 3 ? 0 : run.stage <= 7 ? 1 : 2) : 0];
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, th[0]); g.addColorStop(0.6, th[1]); g.addColorStop(1, th[2]);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255, 240, 200, 0.10)';
-  ctx.beginPath(); ctx.arc(292, 96, 46, 0, 6.283); ctx.fill();
-  ctx.fillStyle = 'rgba(255, 240, 200, 0.16)';
-  ctx.beginPath(); ctx.arc(292, 96, 30, 0, 6.283); ctx.fill();
-  for (const s of stars) {
-    const a = 0.35 + 0.35 * Math.sin(now / 1000 * s.s + s.p);
-    ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(2) + ')';
-    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
-  }
-  ctx.fillStyle = 'rgba(255,255,255,0.05)';
-  for (const c of clouds) {
-    const x = ((c.x + now / 1000 * c.sp) % (W + 160)) - 80;
-    ctx.beginPath(); ctx.ellipse(x, c.y, c.w / 2, 18, 0, 0, 6.283); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(x + 30, c.y - 10, c.w / 3, 16, 0, 0, 6.283); ctx.fill();
-  }
-  const gg = ctx.createLinearGradient(0, H - 60, 0, H);
-  gg.addColorStop(0, 'rgba(255,154,31,0)'); gg.addColorStop(1, 'rgba(255,154,31,0.2)');
-  ctx.fillStyle = gg; ctx.fillRect(0, H - 60, W, 60);
-}
-function drawWind(now) {
-  const dir = run.wind >= 0 ? 1 : -1;
-  ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2;
-  for (let i = 0; i < 8; i++) {
-    const y = (i * 83 + now / 6) % H;
-    const x = ((i * 97 + now / 3 * dir) % (W + 80)) - 40;
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 30 * dir, y); ctx.stroke();
-  }
-}
-
-function drawBasket(now) {
-  const sk = skinById(data.skin);
-  const x = basket.x, y = basket.y, w = basket.w, h = basket.h, sq = basket.squash;
-  if (run && run.fx.magnet > 0) {
-    ctx.strokeStyle = 'rgba(255,85,119,' + (0.35 + 0.15 * Math.sin(now / 150)).toFixed(2) + ')';
-    ctx.lineWidth = 2; ctx.setLineDash([6, 8]);
-    ctx.beginPath(); ctx.arc(x, y + h / 2, 120, 0, 6.283); ctx.stroke();
-    ctx.setLineDash([]);
-  }
-  if (run && run.fx.shield > 0) {
-    ctx.strokeStyle = 'rgba(94,232,255,' + (0.5 + 0.3 * Math.sin(now / 120)).toFixed(2) + ')';
-    ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(x, y + h / 2, 66, 0, 6.283); ctx.stroke();
-  }
-  ctx.save();
-  ctx.translate(x, y + h / 2);
-  ctx.scale(1 + sq * 0.12, 1 - sq * 0.14);
-  ctx.translate(-x, -(y + h / 2));
-  const g = ctx.createLinearGradient(0, y, 0, y + h);
-  g.addColorStop(0, sk.c1); g.addColorStop(1, sk.c2);
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y);
-  ctx.lineTo(x + w / 2 - 12, y + h); ctx.lineTo(x - w / 2 + 12, y + h);
-  ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(40,20,0,0.35)'; ctx.lineWidth = 2;
-  for (let i = 1; i < 5; i++) {
-    const t = i / 5;
-    ctx.beginPath();
-    ctx.moveTo(x - w / 2 + w * t, y + 2);
-    ctx.lineTo(x - w / 2 + 12 + (w - 24) * t, y + h - 2);
-    ctx.stroke();
-  }
-  ctx.fillStyle = sk.rim;
-  roundRectPath(x - w / 2 - 4, y - 6, w + 8, 10, 5); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.35)';
-  roundRectPath(x - w / 2 + 6, y - 4, w - 24, 3, 2); ctx.fill();
-  ctx.restore();
-}
-
-function drawCoin(it) {
-  const r = it.r, sx = Math.abs(Math.cos(it.rot)) * 0.75 + 0.25;
-  ctx.save(); ctx.scale(sx, 1);
-  const g = ctx.createRadialGradient(-3, -4, 2, 0, 0, r);
-  g.addColorStop(0, '#fff3a6'); g.addColorStop(0.6, '#ffc83d'); g.addColorStop(1, '#c77a12');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,250,210,0.85)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, 6.283); ctx.stroke();
-  ctx.restore();
-}
-function drawCrown(it) {
-  const r = it.r, sx = Math.abs(Math.cos(it.rot)) * 0.75 + 0.25;
-  ctx.save(); ctx.scale(sx, 1);
-  const g = ctx.createRadialGradient(-3, -4, 2, 0, 0, r);
-  g.addColorStop(0, '#ffffff'); g.addColorStop(0.5, '#9ef0ff'); g.addColorStop(1, '#3a7bd5');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fill();
-  ctx.strokeStyle = '#ffe27a'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.arc(0, 0, r - 1.5, 0, 6.283); ctx.stroke();
-  ctx.fillStyle = '#ffe27a';
-  ctx.beginPath();
-  ctx.moveTo(-6, 3); ctx.lineTo(-7, -4); ctx.lineTo(-3, 0); ctx.lineTo(0, -6); ctx.lineTo(3, 0); ctx.lineTo(7, -4); ctx.lineTo(6, 3);
-  ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
-function drawGem(it) {
-  const r = it.r, sx = Math.abs(Math.cos(it.rot * 0.7)) * 0.5 + 0.5;
-  ctx.save(); ctx.scale(sx, 1);
-  const g = ctx.createLinearGradient(0, -r, 0, r);
-  g.addColorStop(0, '#d8fbff'); g.addColorStop(1, '#2aa8e0');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.moveTo(0, -r); ctx.lineTo(r, -r * 0.2); ctx.lineTo(0, r); ctx.lineTo(-r, -r * 0.2); ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(-r, -r * 0.2); ctx.lineTo(r, -r * 0.2); ctx.stroke();
-  ctx.restore();
-}
-function drawRock(it) {
-  const r = it.r;
-  ctx.save(); ctx.rotate(it.rot * 0.3);
-  ctx.fillStyle = '#6d7689';
-  ctx.beginPath();
-  ctx.moveTo(-r, -r * 0.2); ctx.lineTo(-r * 0.5, -r * 0.9); ctx.lineTo(r * 0.3, -r);
-  ctx.lineTo(r, -r * 0.4); ctx.lineTo(r * 0.85, r * 0.6); ctx.lineTo(-r * 0.2, r);
-  ctx.lineTo(-r * 0.9, r * 0.5); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.18)';
-  ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.35, r * 0.28, 0, 6.283); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.25)';
-  ctx.beginPath(); ctx.arc(r * 0.35, r * 0.25, r * 0.22, 0, 6.283); ctx.fill();
-  ctx.restore();
-}
-function drawHeartItem(it, now) {
-  const p = 1 + Math.sin(now / 180 + it.rot) * 0.08;
-  ctx.save(); ctx.scale(p, p);
-  ctx.fillStyle = '#ff5c7a';
-  heartPath(0, 0, it.r * 1.1); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.4)';
-  ctx.beginPath(); ctx.arc(-it.r * 0.35, -it.r * 0.35, it.r * 0.15, 0, 6.283); ctx.fill();
-  ctx.restore();
-}
-function drawPowerIcon(kind) {
-  ctx.strokeStyle = '#ffffff'; ctx.fillStyle = '#ffffff'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
-  if (kind === 'magnet') {
-    ctx.beginPath(); ctx.moveTo(-5, -6); ctx.lineTo(-5, 2); ctx.arc(0, 2, 5, Math.PI, 0, false); ctx.lineTo(5, -6); ctx.stroke();
-  } else if (kind === 'shield') {
-    ctx.beginPath(); ctx.moveTo(0, -7); ctx.lineTo(6, -4); ctx.lineTo(5, 2);
-    ctx.quadraticCurveTo(3, 6, 0, 7); ctx.quadraticCurveTo(-3, 6, -5, 2); ctx.lineTo(-6, -4); ctx.closePath(); ctx.fill();
-  } else if (kind === 'slow') {
-    ctx.beginPath(); ctx.moveTo(-5, -6); ctx.lineTo(5, -6); ctx.lineTo(-4, 0); ctx.lineTo(5, 6); ctx.lineTo(-5, 6); ctx.lineTo(4, 0); ctx.closePath(); ctx.stroke();
-  } else if (kind === 'double') {
-    ctx.font = '800 11px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('×2', 0, 1);
-  }
-  ctx.lineCap = 'butt';
-}
-function drawPower(it, now) {
-  const col = POWER[it.kind].color;
-  const p = 1 + Math.sin(now / 160 + it.rot) * 0.08;
-  ctx.save(); ctx.scale(p, p);
-  ctx.globalAlpha = 0.35; ctx.fillStyle = col;
-  ctx.beginPath(); ctx.arc(0, 0, it.r * 1.6, 0, 6.283); ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, 0, it.r, 0, 6.283); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(0, 0, it.r - 1, 0, 6.283); ctx.stroke();
-  drawPowerIcon(it.kind);
-  ctx.restore();
-}
-function drawBomb(it, now) {
-  const r = it.r;
-  ctx.save();
-  ctx.fillStyle = '#1d1f2a';
-  ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.283); ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,0.2)';
-  ctx.beginPath(); ctx.arc(-r * 0.35, -r * 0.35, r * 0.25, 0, 6.283); ctx.fill();
-  ctx.strokeStyle = '#c9b48a'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(r * 0.5, -r * 0.7); ctx.quadraticCurveTo(r * 0.9, -r * 1.2, r * 0.6, -r * 1.5); ctx.stroke();
-  const f = 3 + Math.sin(now / 70) * 1.5;
-  ctx.fillStyle = '#ffb347';
-  ctx.beginPath(); ctx.arc(r * 0.6, -r * 1.5, f, 0, 6.283); ctx.fill();
-  ctx.restore();
-}
-function drawItem(it, now) {
-  ctx.save();
-  ctx.translate(it.x, it.y);
-  const sc = Math.max(0.01, 1 - Math.pow(1 - it.sp, 3));
-  ctx.scale(sc, sc);
-  switch (it.type) {
-    case 'coin': drawCoin(it); break;
-    case 'crown': drawCrown(it); break;
-    case 'gem': drawGem(it); break;
-    case 'rock': drawRock(it); break;
-    case 'heart': drawHeartItem(it, now); break;
-    case 'power': drawPower(it, now); break;
-    case 'bomb': drawBomb(it, now); break;
-  }
-  ctx.restore();
-}
-function drawBoss(now) {
-  const b = run.boss;
-  if (!b || b.hp <= 0) return;
-  const hit = b.hit > 0;
-  const y = 118 + Math.sin(b.t * 2) * 3;
-  ctx.save(); ctx.translate(b.x, y);
-  ctx.fillStyle = hit ? '#c9cfdc' : '#5f6779';
-  roundRectPath(-78, -8 + Math.sin(b.t * 1.6) * 4, 26, 40, 12); ctx.fill();
-  roundRectPath(52, -8 - Math.sin(b.t * 1.6) * 4, 26, 40, 12); ctx.fill();
-  const g = ctx.createLinearGradient(0, -40, 0, 40);
-  g.addColorStop(0, hit ? '#f2f4fa' : '#9aa3b8'); g.addColorStop(1, hit ? '#aab2c4' : '#5a6276');
-  ctx.fillStyle = g; roundRectPath(-58, -40, 116, 80, 26); ctx.fill();
-  ctx.strokeStyle = 'rgba(20,20,30,0.45)'; ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(-30, -22); ctx.lineTo(-18, -4); ctx.lineTo(-26, 10);
-  ctx.moveTo(20, -30); ctx.lineTo(28, -12); ctx.lineTo(16, 2);
-  ctx.stroke();
-  const blink = (now / 1000 % 3.6) < 0.14;
-  if (blink) {
-    ctx.strokeStyle = '#ffc83d'; ctx.lineWidth = 3;
-    for (const sx of [-24, 24]) { ctx.beginPath(); ctx.moveTo(sx - 8, -6); ctx.lineTo(sx + 8, -6); ctx.stroke(); }
-  } else {
-    ctx.fillStyle = 'rgba(255,200,61,0.35)';
-    for (const sx of [-24, 24]) { ctx.beginPath(); ctx.arc(sx, -6, 11, 0, 6.283); ctx.fill(); }
-    ctx.fillStyle = '#ffc83d';
-    for (const sx of [-24, 24]) { ctx.beginPath(); ctx.arc(sx, -6, 6, 0, 6.283); ctx.fill(); }
-  }
-  ctx.strokeStyle = '#2a2f3d'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(-22, 18); ctx.lineTo(-10, 24); ctx.lineTo(0, 18); ctx.lineTo(10, 24); ctx.lineTo(22, 18); ctx.stroke();
-  ctx.restore();
-}
-function drawParticles() {
-  for (const p of parts) {
-    ctx.globalAlpha = clamp(p.life / p.max, 0, 1);
-    ctx.fillStyle = p.color;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-  }
-  ctx.globalAlpha = 1;
-}
-function drawFloaters() {
-  ctx.font = '700 18px ' + FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (const f of floats) {
-    ctx.globalAlpha = clamp(f.life / f.max, 0, 1);
-    ctx.fillStyle = 'rgba(0,0,0,0.45)';
-    ctx.fillText(f.text, f.x + 1, f.y + 1);
-    ctx.fillStyle = f.color;
-    ctx.fillText(f.text, f.x, f.y);
-  }
-  ctx.globalAlpha = 1;
-}
-function drawHud() {
-  for (let i = 0; i < 5; i++) {
-    ctx.fillStyle = i < run.lives ? '#ff5c7a' : 'rgba(255,255,255,0.14)';
-    heartPath(20 + i * 22, 22, 8); ctx.fill();
-  }
-  const st = STAGES[run.stage];
-  let cur, max, label;
-  if (st.boss) {
-    cur = run.boss.hp; max = run.boss.maxHp;
-    label = 'الحارس: ' + cur + ' من ' + max;
-  } else {
-    const g = st.goal;
-    cur = g.t === 'score' ? run.stageScore : g.t === 'coins' ? run.stageCoins : run.combo;
-    max = g.v;
-    label = goalText(st) + '  ' + Math.min(cur, max) + '/' + max;
-  }
-  ctx.font = '700 13px ' + FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#fff7e0';
-  ctx.fillText(label, W / 2, 52);
-  ctx.fillStyle = 'rgba(255,255,255,0.14)';
-  roundRectPath(60, 60, 240, 8, 4); ctx.fill();
-  const frac = clamp(cur / max, 0, 1);
-  if (frac > 0) {
-    const bg = ctx.createLinearGradient(60, 0, 300, 0);
-    bg.addColorStop(0, '#ffc83d'); bg.addColorStop(1, '#ff9a1f');
-    ctx.fillStyle = bg;
-    roundRectPath(60, 60, Math.max(8, 240 * frac), 8, 4); ctx.fill();
-  }
-  if (run.combo >= 3 && mode === 'play') {
-    ctx.font = '800 18px ' + FONT;
-    ctx.fillStyle = '#ffc83d';
-    ctx.fillText('سلسلة × ' + multiplier(), basket.x, BASKET_Y - 26);
-  }
-  const active = Object.keys(run.fx).filter((k) => run.fx[k] > 0);
-  if (active.length) {
-    const cw = 74, gap = 6, total = active.length * cw + (active.length - 1) * gap;
-    let x = W / 2 - total / 2;
-    for (const k of active) {
-      const p = POWER[k];
-      ctx.fillStyle = 'rgba(10,12,40,0.75)';
-      roundRectPath(x, H - 24, cw, 17, 8); ctx.fill();
-      ctx.strokeStyle = p.color; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.font = '700 10.5px ' + FONT;
-      ctx.fillStyle = p.color;
-      ctx.fillText(p.label, x + cw / 2, H - 15);
-      ctx.fillStyle = p.color;
-      ctx.fillRect(x + 6, H - 9, (cw - 12) * clamp(run.fx[k] / p.dur, 0, 1), 2);
-      x += cw + gap;
-    }
-  }
-}
-function drawBanner() {
-  if (!run || mode !== 'play' || run.intro <= 0) return;
-  const st = STAGES[run.stage], t = run.intro;
-  const a = clamp(Math.min((2.4 - t) * 4, t * 3), 0, 1);
-  ctx.save();
-  ctx.globalAlpha = a;
-  ctx.fillStyle = 'rgba(8,10,30,0.72)';
-  roundRectPath(30, 240, W - 60, 140, 18); ctx.fill();
-  ctx.strokeStyle = 'rgba(255,200,61,0.6)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#ffc83d'; ctx.font = '800 26px ' + FONT;
-  ctx.fillText('المرحلة ' + (run.stage + 1), W / 2, 282);
-  ctx.fillStyle = '#fff7e0'; ctx.font = '700 20px ' + FONT;
-  ctx.fillText(st.name, W / 2, 318);
-  ctx.fillStyle = '#a3abe0'; ctx.font = '600 14px ' + FONT;
-  ctx.fillText(goalText(st), W / 2, 350);
-  ctx.restore();
-}
-
-function render(now) {
-  lastNow = now;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-  ctx.save();
-  if (run && run.shake > 0) {
-    const m = run.shake * 14;
-    ctx.translate(rnd(-m / 2, m / 2), rnd(-m / 2, m / 2));
-  }
-  drawBackground(now);
-  if (run && STAGES[run.stage].wind) drawWind(now);
-  for (const it of items) drawItem(it, now);
-  if (run && STAGES[run.stage].boss) drawBoss(now);
-  drawBasket(now);
-  drawParticles();
-  drawFloaters();
-  if (run) { drawHud(); drawBanner(); }
-  ctx.restore();
-  if (run && run.flash > 0) {
-    ctx.fillStyle = 'rgba(255,60,90,' + (run.flash * 0.5).toFixed(3) + ')';
-    ctx.fillRect(0, 0, W, H);
-  }
-}
-
-/* ---------- sizing: crisp on phones ---------- */
-function fitCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 3);
-  const cssW = canvas.clientWidth || W;
-  const scale = (cssW / W) * dpr;
-  canvas.width = Math.round(W * scale);
-  canvas.height = Math.round(H * scale);
-}
-fitCanvas();
-window.addEventListener('resize', fitCanvas);
-
-/* ---------- input ---------- */
-function pointerToX(e) {
-  const r = canvas.getBoundingClientRect();
-  return (e.clientX - r.left) / r.width * W;
-}
-let dragging = false;
-canvas.addEventListener('pointerdown', (e) => {
-  ensureAudio();
-  if (mode !== 'play') return;
-  dragging = true;
-  try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
-  basket.tx = pointerToX(e);
-  e.preventDefault();
-});
-canvas.addEventListener('pointermove', (e) => {
-  if (dragging && mode === 'play') basket.tx = pointerToX(e);
-});
-const endDrag = () => { dragging = false; };
-canvas.addEventListener('pointerup', endDrag);
-canvas.addEventListener('pointercancel', endDrag);
-canvas.addEventListener('pointerleave', endDrag);
-
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') { keys.left = true; e.preventDefault(); return; }
-  if (e.key === 'ArrowRight') { keys.right = true; e.preventDefault(); return; }
-  if (e.key === ' ' || e.key === 'p' || e.key === 'P') {
-    if (mode === 'play') pause(); else if (mode === 'pause') resume();
-    e.preventDefault(); return;
-  }
-  if (e.key === 'Enter' && !(e.target && e.target.tagName === 'BUTTON')) {
-    if (mode === 'menu') beginStage(data.sel, 0, 3);
-    else if (mode === 'over') retry();
-    else if (mode === 'clear' && run && run.endShown) nextStage();
-  }
-});
-window.addEventListener('keyup', (e) => {
-  if (e.key === 'ArrowLeft') keys.left = false;
-  else if (e.key === 'ArrowRight') keys.right = false;
-});
-window.addEventListener('blur', () => { keys.left = keys.right = false; pause(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-document.addEventListener('pointerdown', (e) => {
-  if (e.target && e.target.closest && e.target.closest('button')) { ensureAudio(); sfx('tap'); }
-}, true);
-
-/* ---------- buttons ---------- */
-const pauseBtn = $('pauseBtn');
-$('startBtn').addEventListener('click', () => beginStage(data.sel, 0, 3));
-$('openSkins').addEventListener('click', () => { renderSkins(); showPanel('skins'); });
-$('openAch').addEventListener('click', () => { renderAch(); showPanel('ach'); });
-$('openSet').addEventListener('click', () => { renderSettings(); showPanel('set'); });
-document.querySelectorAll('[data-go="menu"]').forEach((b) => b.addEventListener('click', showMenu));
-$('resumeBtn').addEventListener('click', resume);
-$('pauseRestart').addEventListener('click', retry);
-$('pauseMenu').addEventListener('click', showMenu);
-$('retryBtn').addEventListener('click', retry);
-$('overMenu').addEventListener('click', showMenu);
-$('nextBtn').addEventListener('click', nextStage);
-$('clearMenu').addEventListener('click', showMenu);
-$('allAgain').addEventListener('click', () => beginStage(0, 0, 3));
-$('allMenu').addEventListener('click', showMenu);
-pauseBtn.addEventListener('click', () => {
-  if (mode === 'play') pause();
-  else if (mode === 'pause') resume();
-});
-$('restartBtn').addEventListener('click', () => { if (run) retry(); else beginStage(data.sel, 0, 3); });
-$('menuBtn').addEventListener('click', showMenu);
-function toggleSound() {
-  data.sound = !data.sound;
-  if (data.sound) ensureAudio();
-  updateSoundBtn(); renderSettings(); saveData();
-}
-$('soundBtn').addEventListener('click', toggleSound);
-$('setSound').addEventListener('click', toggleSound);
-$('setVib').addEventListener('click', () => {
-  data.vib = !data.vib;
-  renderSettings(); saveData();
-  vib(15);
-});
-let resetArmed = false;
-$('resetBtn').addEventListener('click', () => {
-  const b = $('resetBtn');
-  if (!resetArmed) {
-    resetArmed = true;
-    b.textContent = 'اضغط مرة ثانية للتأكيد';
-    setTimeout(() => { resetArmed = false; b.textContent = 'امسح كل التقدم'; }, 4000);
-    return;
-  }
-  resetArmed = false;
-  data = defaults();
-  saveData();
-  b.textContent = 'امسح كل التقدم';
-  renderSettings(); updateSoundBtn(); renderMenu(); setHud();
-  toast('تم مسح التقدم');
-});
-
-/* ---------- service worker (offline) ---------- */
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => { /* offline support is optional */ });
-  });
-}
-
-/* ---------- loop ---------- */
-renderMenu();
-updateSoundBtn();
-showPanel('menu');
-setHud();
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(0.033, Math.max(0, (now - last) / 1000));
-  last = now;
-  if (run) {
-    if (mode === 'play') update(dt);
-    else if (mode === 'clear' || mode === 'over') {
-      fxUpdate(dt);
-      run.endT -= dt;
-      if (run.endT <= 0 && !run.endShown) { run.endShown = true; showEnd(); }
-    }
-  }
-  render(now);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame((t) => { last = t; frame(t); });
-/* __TEST_HOOK__ */
-})();
-</script>
+<script src="./game.js" defer></script>
 </body>
 </html>
