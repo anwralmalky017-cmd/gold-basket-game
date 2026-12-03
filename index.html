@@ -46,6 +46,7 @@ h1 { margin: 0; font-size: 1.5rem; color: var(--gold); }
   aspect-ratio: 360 / 640; border-radius: 22px; overflow: hidden;
   border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0, 0, 0, .45); background: var(--bg);
 }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
 
 .overlay {
@@ -145,6 +146,7 @@ button.small { min-width: 0; min-height: 36px; padding: 4px 10px; font-size: 0.9
   </header>
 
   <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
     <canvas id="game" role="img" aria-label="ساحة اللعب"></canvas>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -272,6 +274,6 @@ button.small { min-width: 0; min-height: 36px; padding: 4px 10px; font-size: 0.9
   </div>
   <p class="hint">تشتغل بدون نت بعد أول فتحة، وتنزل على الشاشة الرئيسية.</p>
 </div>
-<script src="./game.js" defer></script>
+<script type="module" src="./game.js"></script>
 </body>
 </html>

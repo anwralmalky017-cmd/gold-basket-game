@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gold-basket-v4';
+const CACHE_NAME = 'gold-basket-v5';
 const SCOPE_URL = new URL('./', self.location.href);
 const PRECACHE = [
   './',
@@ -6,7 +6,8 @@ const PRECACHE = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './game.js'
+  './game.js',
+  './vendor/three.module.min.js'
 ].map((p) => new URL(p, self.location.href).toString());
 
 self.addEventListener('install', (event) => {
